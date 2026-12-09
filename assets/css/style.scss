@@ -875,8 +875,6 @@ h3 a {
 
 .current {
     color: $selected-colour !important;
-    padding-bottom: 15px !important;
-    border-bottom: 5px solid $selected-colour;
     font-weight: 600 !important;
 }
 
@@ -1578,10 +1576,23 @@ body.is-lightbox-open {
     font-size: 1rem;
     line-height: 1.2;
     margin: 0px;
+    position: relative;
 }
 
-.menu > .menu-list > li > a.current {
-    padding-bottom: 8px !important;
+.menu > .menu-list > li > a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #003d6b;
+    transition: width 0.5s ease-in-out;
+}
+
+.menu > .menu-list > li > a.current::after,
+.menu > .menu-list > li > a:hover::after {
+    width: 100%;
 }
 
 .external-links {
@@ -1662,10 +1673,6 @@ body.is-lightbox-open {
   
 .menu > .menu-list > li:hover > .sub-menu {
     display: block;
-}
-
-.menu > .menu-list > li:hover {
-    background: rgb(142, 201, 221);
 }
 
 .sub-menu > li:hover {
