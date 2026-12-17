@@ -874,8 +874,11 @@ h3 a {
 }
 
 .current {
-    color: $selected-colour !important;
-    font-weight: 600 !important;
+    color: $selected-color !important;
+}
+
+.current::after {
+    width: 100% !important;
 }
 
 .header-content {
@@ -1577,6 +1580,30 @@ body.is-lightbox-open {
     line-height: 1.2;
     margin: 0px;
     position: relative;
+}
+
+.menu > .menu-list > li > a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 5px;
+    background-color: $selected-color;
+    transition: width 0.5s ease;
+}
+
+.menu > .menu-list > li > a:hover::after {
+    width: 100%;
+}
+
+@keyframes slideUnderline {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
 }
 
 .menu > .menu-list > li > a::after {
