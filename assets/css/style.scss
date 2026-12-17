@@ -874,7 +874,7 @@ h3 a {
 }
 
 .current {
-    color: $selected-color !important;
+    color: $selected-colour !important;
 }
 
 .current::after {
@@ -1589,7 +1589,7 @@ body.is-lightbox-open {
     left: 0;
     width: 0;
     height: 5px;
-    background-color: $selected-color;
+    background-color: $selected-colour;
     transition: width 0.5s ease;
 }
 
